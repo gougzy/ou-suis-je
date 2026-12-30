@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Où suis-je ?</title>
+  <meta name="description" content="Retrouve Maho, Soso, Jojo et leurs objets perdus dans la foule. Trois niveaux, à jouer à l'écran ou à imprimer.">
+  <meta name="theme-color" content="#ffcb2e">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="icone.png" type="image/png">
+  <link rel="apple-touch-icon" href="icone.png">
+  <link rel="preload" href="polices/archivo-black-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=18">
+</head>
+<body>
+  <main id="accueil">
+    <header class="banniere">
+      <h1>Où <span>suis-je&nbsp;?</span></h1>
+      <img src="planches/banniere.webp?v=18" width="1664" height="928" alt="Jojo pousse Maho dans une charrette de raisin, Soso fait coucou">
+    </header>
+    <p class="intro">Maho, Soso et Jojo se sont perdus dans la foule, et ils ont semé leurs affaires. Retrouve tout&nbsp;!</p>
+    <ul id="cartes"></ul>
+    <section id="diaporama" aria-label="L'album de Maho, Soso et Jojo">
+      <h2>L'album</h2>
+      <ul tabindex="0">
+        <li><img src="planches/album-piquenique.webp?v=18" width="1664" height="928" loading="lazy" alt="Jojo, Maho et Soso pique-niquent sous un arbre"></li>
+        <li><img src="planches/album-chateau.webp?v=18" width="1664" height="928" loading="lazy" alt="Maho, Soso et Jojo jouent à cache-cache devant un château"></li>
+        <li><img src="planches/album-promenade.webp?v=18" width="1664" height="928" loading="lazy" alt="Jojo, Maho et Soso se promènent main dans la main"></li>
+        <li><img src="planches/banniere.webp?v=6" width="1664" height="928" loading="lazy" alt="Dans les vignes, Jojo pousse Maho dans une charrette de raisin et Soso fait coucou"></li>
+      </ul>
+      <div class="commandes"><button class="avant" aria-label="Image précédente">←</button><span class="points" aria-hidden="true"></span><button class="pause">Lecture</button><button class="apres" aria-label="Image suivante">→</button><button class="fermer" aria-label="Quitter le plein écran" hidden>✕</button></div>
+    </section>
+  </main>
+
+  <main id="partie" hidden>
+    <header class="barre">
+      <button id="quitter" aria-label="Revenir à l'accueil">✕</button>
+      <b id="intitule"></b>
+      <span id="chrono" role="timer"></span>
+      <button id="son" aria-label="Voix" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z" fill="currentColor"/><path class="ondes" d="M16 8.5q3 3.5 0 7M18.5 5.5q6 6.5 0 13"/><path class="croix" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+      <button id="aide">Indice</button>
+      <button id="vers-papier">Imprimer</button>
+    </header>
+    <div id="vue" tabindex="0" role="application" aria-label="La scène : fais glisser pour te déplacer, pince ou utilise la molette pour zoomer, touche un objet quand tu l'as trouvé.">
+      <div id="plateau"><img id="image" alt="" draggable="false"><svg id="marques"></svg></div>
+      <p id="attente"></p>
+      <canvas id="mini" aria-hidden="true"></canvas>
+      <div class="zooms"><button id="plus" aria-label="Agrandir">+</button><button id="moins" aria-label="Réduire">−</button></div>
+      <p id="message" role="status"></p>
+    </div>
+    <ul id="liste" aria-label="À trouver"></ul>
+  </main>
+
+  <dialog id="fin">
+    <img id="fin-perso" alt="">
+    <h2>Trouvé&nbsp;!</h2>
+    <p id="bilan"></p>
+    <div class="boutons"><button id="autre" class="fort">Voir les autres planches</button><button id="rejouer">Recommencer</button><button id="admirer">Regarder la scène</button></div>
+  </dialog>
+
+  <dialog id="papier">
+    <form method="dialog">
+      <h2>Imprimer la planche</h2>
+      <p id="papier-carte"></p>
+      <fieldset><legend>Papier</legend><label><input type="radio" name="format" value="A4">A4</label><label><input type="radio" name="format" value="A3">A3</label><label><input type="radio" name="format" value="A2">A2 (affiche)</label></fieldset>
+      <fieldset><legend>Dessin</legend><label><input type="radio" name="dessin" value="couleur" checked>En couleurs</label><label><input type="radio" name="dessin" value="colorier">À colorier</label></fieldset>
+      <label class="case"><input type="checkbox" name="solution">Ajouter la page de solution</label>
+      <p class="note" id="papier-note"></p>
+      <div class="boutons"><button id="lancer" class="fort" value="oui">Imprimer</button><button value="non">Annuler</button></div>
+    </form>
+  </dialog>
+  <div id="feuilles"></div>
+
+  <script src="planches.js?v=18"></script>
+  <script src="jeu.js?v=18"></script>
+  <script src="diaporama.js?v=18"></script>
+</body>
+</html>
