@@ -1,6 +1,7 @@
 # Prépare les images de la bannière, de l'album et l'icône du site à partir de sources/. Usage : python scripts/banniere.py
-import os
+import os, sys
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fabriquer import D, S, ICI, poses
 
 for source, sortie in (("banniere-vendanges", "banniere"), ("banniere-panorama", "banniere-large"), ("album-piquenique",) * 2, ("album-chateau",) * 2, ("album-promenade",) * 2):

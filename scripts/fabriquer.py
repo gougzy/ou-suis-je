@@ -26,7 +26,7 @@ PLANCHES = {
     "enfant-parc": dict(PETIT, taille=[(400, 150), (900, 168)], o=.6, pose=1, graine=3, objets=["ballon", "trottinette", "cerfvolant", "seau", "moulin", "velo", "corde", "avion"], sol=[(196, 228, 124), (248, 240, 212)], ombre=[(148, 176, 101)], haut=330),
     "enfant-dinos": dict(PETIT, interdit=[(490, 240, 630, 720)], pose=2, graine=1, objets=["os", "ammonite", "sac", "jumellesnoires", "casque", "loupe", "lanterne", "appareil"], sol=[(204, 232, 96), (248, 232, 190)], haut=330),
     "enfant-neige": dict(PETIT, taille=[(400, 125), (800, 165), (900, 175)], o=.62, pose=0, graine=5, objets=["moufle", "patin", "tasse", "skis", "cadeau", "lanterne", "bouleneige", "pelleneige"], sol=[(222, 248, 248)], haut=330),
-    "confirme": dict(perso="soso", pose=3, graine=5, taille=[(100, 60), (900, 72)], o=.55, visible=(.6, .9), ecart=190, objets=["parapluie", "canard", "cle", "theiere", "appareil", "nounours", "chapeau", "trompette"], pieges=[("parapluie", 150), ("theiere", 130)], sol=[(158, 190, 60), (225, 195, 110)], haut=60),
+    "confirme": dict(perso="soso", pose=3, graine=5, taille=[(300, 84), (900, 118)], o=.5, contour=2, visible=(.6, .95), vu=(.72, .95), tete=.95, ecart=190, objets=["parapluie", "cle", "theiere", "glace", "cerfvolant", "moulin", "cloche", "avion"], pieges=[("parapluie", 150), ("theiere", 130), ("glace", 130)], haut=300),
     "expert": dict(perso="jojo", pose=3, graine=11, taille=[(330, 42), (900, 82)], o=.5, visible=(.66, .92), ecart=85, interdit=[(0, 540, 240, 928), (0, 170, 215, 430), (1440, 170, 1664, 480)], aire=1500, vu=(.7, .95), tete=.95, objets=["parapluie", "canard", "cle", "theiere", "chaussette", "appareil", "nounours", "reveil", "chapeau", "trompette", "jumelles", "lettre"], pieges=[("parapluie", 150), ("cle", 90), ("theiere", 130), ("chapeau", 220)], sol=[(216, 200, 88), (232, 200, 104), (225, 195, 120), (200, 200, 70)], haut=330),
 }
 
@@ -82,7 +82,8 @@ def poses(perso):
 
 def fabrique(niveau, objets):
     P = PLANCHES[niveau]; im = Image.open(os.path.join(S, niveau + ".png")).convert("RGB")
-    f = im.width / L; a = np.asarray(im).copy(); libre = sol(a, P["sol"], f, P.get("aire", 5000), ombre=P.get("ombre", ()))
+    f = im.width / L; a = np.asarray(im).copy(); carte = os.path.join(S, niveau + "-sol.png")  # carte exacte du sol quand la scène vient de foule.py
+    libre = np.array(Image.open(carte)) > 128 if "sol" not in P else sol(a, P["sol"], f, P.get("aire", 5000), ombre=P.get("ombre", ()))
     for x0, y0, x1, y1 in P.get("interdit", []): libre[round(y0 * f):round(y1 * f), round(x0 * f):round(x1 * f)] = False  # façades, de la couleur du chemin
     rnd = random.Random(P["graine"]); places = []
     perso = poses(P["perso"])[P["pose"]]
