@@ -271,7 +271,7 @@
     $("papier").querySelector(`[value="${NIVEAUX[niveau].papier}"]`).checked = true;
     notePapier(); $("papier").showModal();
   }
-  const notePapier = () => { const f = choixPapier("format"); $("papier-note").textContent = f === "A4" ? (aImprimer.niveau === "expert" ? "En A4, les détails du niveau Expert sont minuscules : le A3 est conseillé." : "Convient à toutes les imprimantes.") : `Choisis aussi ${f} dans la fenêtre d'impression. Sans imprimante ${f}, choisis « Enregistrer en PDF » et porte le fichier chez un imprimeur.`; };
+  const notePapier = () => { const f = choixPapier("format"); $("papier-note").textContent = f === "A4" ? (aImprimer.niveau.startsWith("expert") ? "En A4, les détails du niveau Expert sont minuscules : le A3 est conseillé." : "Convient à toutes les imprimantes.") : `Choisis aussi ${f} dans la fenêtre d'impression. Sans imprimante ${f}, choisis « Enregistrer en PDF » et porte le fichier chez un imprimeur.`; };
   $("papier").onchange = notePapier;
   $("papier").onclose = () => { if ($("papier").returnValue === "oui") imprime({ ...aImprimer, format: choixPapier("format"), colorier: choixPapier("dessin") === "colorier", solution: $("papier").querySelector("[name=solution]").checked }); };
   async function prepare({ niveau, format, colorier, solution }) {

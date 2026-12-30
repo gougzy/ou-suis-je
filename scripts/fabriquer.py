@@ -6,6 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from coloriages import contours  # version à colorier
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S, D = os.path.join(ICI, "sources"), os.path.join(ICI, "planches")
@@ -93,11 +94,6 @@ def sol(a, couleurs, f, mini=5000, tolerance=38, ombre=()):  # ombre : couleurs 
     m = nd.binary_closing(m, iterations=2)
     l, _ = nd.label(~m); return m | (np.bincount(l.ravel()) < 380 * f * f)[l]  # brins d'herbe, cailloux
 
-def contours(a, f):  # version à colorier : seuls les traits fins et foncés restent
-    g = nd.gaussian_filter(np.asarray(Image.fromarray(a).convert("L")).astype(float), .5 * f)
-    trait = nd.grey_closing(g, size=(int(7 * f) | 1,) * 2) - g
-    return Image.fromarray(np.clip(255 - (trait - 22) * 5, 0, 255).astype("uint8"))
-
 def poses(perso):
     r = decoupe(perso + ".png", seuil=190 if perso == "maho" else 228, trous=False)
     if perso == "maho": r += [q for f in ("maho-2.png", "maho-3.png") for q in decoupe(f, seuil=190, trous=False, mini=20000)]  # 4 boude, 5 éclate de rire, 6 s'étonne, 7 tire la langue, 8 pleure, 9 bâille, 10 prépare une bêtise, 11 s'émerveille
@@ -140,7 +136,7 @@ def fabrique(niveau, objets):
     pieges = [pose(teinte(objets[o], d), o, P["o"], P["visible"]) for o, d in P["pieges"]]
     r = Image.fromarray(a); r.save(os.path.join(D, niveau + ".webp"), quality=88, method=4)
     r.resize((720, round(720 * H / L)), Image.LANCZOS).save(os.path.join(D, niveau + "-petit.webp"), quality=82, method=4)
-    contours(a, f).save(os.path.join(D, niveau + "-colorier.webp"), quality=80, method=4)
+    contours(a, f, "espace" in niveau).save(os.path.join(D, niveau + "-colorier.webp"), quality=80, method=4)
     print(niveau, r.size, len(cibles), "à trouver,", len(pieges), "pièges")
     return dict(perso=P["perso"], cibles=cibles, pieges=pieges)
 
