@@ -14,6 +14,8 @@ F = 2  # finesse : l'image fait F fois le repère 1664 × 928
 # taille : hauteur d'un habitant selon la hauteur dans l'image ; nombre : habitants à placer ; haut : (x, y, creux) de l'arrondi où commence le sol.
 MIXTE = ("gens-mixte", {1, 7, 13, 14}, {0, 5, 6, 8, 10, 11, 12})  # le troisième groupe : les enfants, plus petits
 SCENES = {
+    "confirme-plage": dict(fond="fond-plage", choses="choses-plage", gens=[("gens-plage1", {0, 1, 2, 4, 5, 9, 11}), ("gens-plage2", set()), MIXTE], graine=1, nombre=130, haut=(832, 455, 0), serre=.62, taille=[(455, 86), (928, 122)],
+        elements=[(3, 1400, 455, 380), (2, 880, 570, 150), (1, 190, 610, 150), (0, 500, 640, 210), (7, 1280, 680, 190), (5, 760, 830, 270), (0, 1120, 880, 200), (6, 330, 860, 170), (7, 1530, 880, 180)], vides={1}),
     "expert-brocante": dict(fond="fond-brocante", choses="choses-brocante", gens=[("gens-brocante", {8, 11, 12}), MIXTE, ("gens-fete1", {1, 6, 12, 14}), ("gens-fete2", {4, 8, 12, 13})], graine=1, nombre=330, haut=(832, 428, 0), serre=.6, taille=[(428, 56), (928, 90)],
         elements=[(4, 300, 580, 150), (1, 620, 590, 200), (7, 960, 590, 150), (2, 1290, 610, 130), (6, 1500, 720, 190), (0, 760, 750, 170), (5, 420, 800, 170), (3, 1130, 800, 130), (4, 160, 880, 160), (7, 1420, 895, 160)]),
     "confirme-noel": dict(fond="fond-noel", choses="choses-noel", gens=[("gens-noel1", {11}), ("gens-noel2", {0})], graine=1, nombre=130, haut=(832, 455, 200), serre=.62, taille=[(455, 86), (928, 122)],
@@ -58,6 +60,8 @@ def compose(nom):
             gens.append(g)
     for i in P.get("pleins", ()):  # un dessin blanc à l'intérieur, comme le bonhomme de neige, que le découpage a cru percé
         a = np.asarray(choses[i]).copy(); a[..., 3] = np.maximum(a[..., 3], nd.binary_fill_holes(a[..., 3] > 128) * 255); choses[i] = Image.fromarray(a)
+    for i in P.get("vides", ()):  # à l'inverse, du fond resté blanc entre les poteaux d'une tour
+        a = np.asarray(choses[i]).copy(); a[..., 3][nd.binary_dilation(a[..., :3].min(2) > 205, iterations=2)] = 0; choses[i] = Image.fromarray(a)
     pose, zones = [], []
     for i, x, y, w in P["elements"]:
         s = choses[i]; h = w * s.height / s.width; pose.append((y, x, w, h, s, True)); zones.append((x - w / 2, y - h * .72, x + w / 2, y + 4))
