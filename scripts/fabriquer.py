@@ -22,10 +22,11 @@ OBJETS_3 = ["brouette", "mais", "fourche", "cloche", "lunettes", "coquillage", "
 PETIT = dict(perso="maho", taille=[(400, 185), (900, 215)], o=.52, visible=(.999, 1), ecart=165, contour=3, pieges=[])  # commun aux scènes du niveau Enfant : les objets y sont toujours entiers
 PLANCHES = {
     "enfant": dict(PETIT, pose=3, graine=4, objets=["arrosoir", "botte", "carotte", "bidon", "citrouille", "brouette", "mais", "fourche"], sol=[(200, 232, 104), (248, 232, 184)], haut=330),
-    "enfant-plage": dict(PETIT, taille=[(400, 125), (900, 165)], o=.62, pose=0, graine=4, objets=["seau", "pelle", "crabe", "etoile", "bouee", "lunettes", "coquillage", "glace"], sol=[(254, 240, 180), (242, 212, 132)], ombre=[(168, 148, 96), (222, 188, 112)], haut=330),
+    "enfant-plage": dict(PETIT, taille=[(400, 125), (900, 165)], o=.62, pose=5, graine=4, objets=["seau", "pelle", "crabe", "etoile", "bouee", "lunettes", "coquillage", "glace"], sol=[(254, 240, 180), (242, 212, 132)], ombre=[(168, 148, 96), (222, 188, 112)], haut=330),
     "enfant-parc": dict(PETIT, taille=[(400, 150), (900, 168)], o=.6, pose=1, graine=3, objets=["ballon", "trottinette", "cerfvolant", "seau", "moulin", "velo", "corde", "avion"], sol=[(196, 228, 124), (248, 240, 212)], ombre=[(148, 176, 101)], haut=330),
-    "enfant-dinos": dict(PETIT, interdit=[(490, 240, 630, 720)], pose=2, graine=1, objets=["os", "ammonite", "sac", "jumellesnoires", "casque", "loupe", "lanterne", "appareil"], sol=[(204, 232, 96), (248, 232, 190)], haut=330),
-    "enfant-neige": dict(PETIT, taille=[(400, 125), (800, 165), (900, 175)], o=.62, pose=0, graine=5, objets=["moufle", "patin", "tasse", "skis", "cadeau", "lanterne", "bouleneige", "pelleneige"], sol=[(222, 248, 248)], haut=330),
+    "enfant-dinos": dict(PETIT, interdit=[(490, 240, 630, 720)], pose=6, graine=1, objets=["os", "ammonite", "sac", "jumellesnoires", "casque", "loupe", "lanterne", "appareil"], sol=[(204, 232, 96), (248, 232, 190)], haut=330),
+    "enfant-neige": dict(PETIT, taille=[(400, 125), (800, 165), (900, 175)], o=.62, pose=7, graine=5, objets=["moufle", "patin", "tasse", "skis", "cadeau", "lanterne", "bouleneige", "pelleneige"], sol=[(222, 248, 248)], haut=330),
+    "enfant-maison": dict(PETIT, pose=4, ou=(770, 890), taille=[(400, 170), (900, 255)], o=.42, ecart=150, graine=2, objets=["nounours", "chaussette", "reveil", "ballon", "avion", "tasse", "lunettes", "cle"], sol=[(250, 232, 196)], haut=300),
     "confirme": dict(perso="soso", pose=3, graine=5, taille=[(300, 84), (900, 118)], o=.5, contour=2, visible=(.6, .95), vu=(.72, .95), tete=.95, ecart=190, objets=["parapluie", "cle", "theiere", "glace", "cerfvolant", "moulin", "cloche", "avion"], pieges=[("parapluie", 150), ("theiere", 130), ("glace", 130)], haut=300),
     "expert": dict(perso="jojo", pose=3, graine=11, taille=[(330, 42), (900, 82)], o=.5, visible=(.66, .92), ecart=85, interdit=[(0, 540, 240, 928), (0, 170, 215, 430), (1440, 170, 1664, 480)], aire=1500, vu=(.7, .95), tete=.95, objets=["parapluie", "canard", "cle", "theiere", "chaussette", "appareil", "nounours", "reveil", "chapeau", "trompette", "jumelles", "lettre"], pieges=[("parapluie", 150), ("cle", 90), ("theiere", 130), ("chapeau", 220)], sol=[(216, 200, 88), (232, 200, 104), (225, 195, 120), (200, 200, 70)], haut=330),
 }
@@ -74,6 +75,7 @@ def contours(a, f):  # version à colorier : seuls les traits fins et foncés re
 
 def poses(perso):
     r = decoupe(perso + ".png", seuil=190 if perso == "maho" else 228, trous=False)
+    if perso == "maho": r += [q for f in ("maho-2.png", "maho-3.png") for q in decoupe(f, seuil=190, trous=False, mini=20000)]  # 4 boude, 5 éclate de rire, 6 s'étonne, 7 tire la langue, 8 pleure, 9 bâille, 10 prépare une bêtise, 11 s'émerveille
     if perso == "jojo":  # le jour entre le bras levé et le visage
         a = np.array(r[3]); l, _ = nd.label(a[..., :3].min(2) > 243); y, x = round(a.shape[0] * .25), round(a.shape[1] * .76)
         if l[y, x]: a[..., 3][nd.binary_dilation(l == l[y, x], iterations=2)] = 0
@@ -91,12 +93,13 @@ def fabrique(niveau, objets):
     def pose(sprite, id, part, visible, tete=False):
         sprite = sprite.copy(); sprite.thumbnail((round(max(hs) * part * f * 1.6),) * 2, Image.LANCZOS)
         for essai in range(60000):
-            bas = rnd.randint(P["haut"], H - 8); h = np.interp(bas, ys, hs) * part * f; k = h / max(sprite.size) if part < 1 else h / sprite.height
+            bas = P["ou"][1] if tete and "ou" in P else rnd.randint(P["haut"], H - 8); h = np.interp(bas, ys, hs) * part * f; k = h / max(sprite.size) if part < 1 else h / sprite.height
             if essai % 300 == 0: angle = 0 if tete else rnd.randint(-18, 18)
             s = sprite.resize((max(1, round(sprite.width * k)), max(1, round(sprite.height * k))), Image.LANCZOS)
             if angle: s = s.rotate(angle, Image.BICUBIC, expand=True)
             if part < 1 and P.get("contour"): s = cerne(s, round(P["contour"] * f))
             x, y = round(rnd.uniform(8, L - 8 - s.width / f) * f), round(bas * f) - s.height
+            if tete and "ou" in P: x, y = round(P["ou"][0] * f - s.width / 2), round(P["ou"][1] * f) - s.height  # personnage à une place choisie
             if y < 0 or any((x / f + s.width / f / 2 - q["x"]) ** 2 + (bas - q["y"]) ** 2 < P["ecart"] ** 2 for q in places): continue
             sa = np.asarray(s).astype(float); al = sa[..., 3] / 255; g = libre[y:y + s.height, x:x + s.width]
             v = (al * g).sum() / al.sum(); demi = s.height // 2
@@ -105,6 +108,7 @@ def fabrique(niveau, objets):
             if nb.max() < .96 * nb.sum(): continue  # l'objet doit rester d'un seul tenant
             m = (al * nd.gaussian_filter(g.astype(float), .6))[..., None]
             a[y:y + s.height, x:x + s.width] = (a[y:y + s.height, x:x + s.width] * (1 - m) + sa[..., :3] * m).astype("uint8")
+            libre[y:y + s.height, x:x + s.width] &= al < .3  # rien ne viendra par-dessus
             q = dict(id=id, x=round(x / f + s.width / f / 2, 1), y=round(bas, 1), l=round(s.width / f, 1), h=round(s.height / f, 1)); places.append(q); return q
         raise SystemExit(f"{niveau} : pas de place pour {id}")
     cibles = [pose(perso, "heros", 1, P.get("vu", (.9, 1)), tete=True)] + [pose(objets[o], o, P["o"], P["visible"]) for o in P["objets"]]
@@ -127,7 +131,7 @@ if __name__ == "__main__":
         noms = sys.argv[1:] or list(PLANCHES)
         faites = {n: file.submit(fabrique, n, objets) for n in noms}
         for p, d in {P["perso"]: file.submit(poses, P["perso"]) for P in PLANCHES.values()}.items():
-            d = d.result(); assert len(d) == 4, (p, len(d))
+            d = d.result(); assert len(d) >= 4, (p, len(d))
             d[0].thumbnail((600, 600), Image.LANCZOS); d[0].save(os.path.join(D, p + ".webp"), quality=90)
         faites = {n: x.result() for n, x in faites.items()}
     js = os.path.join(ICI, "planches.js"); tout = {}
