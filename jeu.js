@@ -83,6 +83,7 @@
     let m = etat(niveau);
     if (!m || neuf) m = memoire[niveau] = { version: version(niveau), t: 0, trouves: [], aides: 0, vus: [] };
     $("intitule").textContent = `${NIVEAUX[niveau].nom} · ${NIVEAUX[niveau].lieu}`;
+    $("partie").classList.toggle("petit", !!NIVEAUX[niveau].petit);
     $("son").hidden = !NIVEAUX[niveau].petit || !window.speechSynthesis;
     $("chrono").textContent = ""; $("message").classList.remove("la");
     const image = $("image"); image.src = `planches/${niveau}.webp`;

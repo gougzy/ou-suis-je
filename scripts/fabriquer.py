@@ -151,7 +151,7 @@ if __name__ == "__main__":
         objets.update({n: s for n, s in zip(noms, feuille) if n})
     a = np.array(objets["ballon"]); a[..., 3] = np.where(nd.binary_fill_holes(a[..., 3] > 128), 255, a[..., 3]); objets["ballon"] = Image.fromarray(a)  # le rond blanc du ballon
     utiles = {o for P in PLANCHES.values() for o in P["objets"]}; objets = {n: s for n, s in objets.items() if n in utiles}
-    for n, s in objets.items(): c = s.copy(); c.thumbnail((160, 160), Image.LANCZOS); c.save(os.path.join(D, f"objet-{n}.webp"), quality=88)
+    for n, s in objets.items(): c = s.copy(); c.thumbnail((320, 320), Image.LANCZOS); c.save(os.path.join(D, f"objet-{n}.webp"), quality=88)
     with ProcessPoolExecutor(3) as file:
         noms = sys.argv[1:] or list(PLANCHES)
         faites = {n: file.submit(fabrique, n, objets) for n in noms}
