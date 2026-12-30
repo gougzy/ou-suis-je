@@ -14,6 +14,8 @@ F = 2  # finesse : l'image fait F fois le repère 1664 × 928
 # taille : hauteur d'un habitant selon la hauteur dans l'image ; nombre : habitants à placer ; haut : (x, y, creux) de l'arrondi où commence le sol.
 MIXTE = ("gens-mixte", {1, 7, 13, 14}, {0, 5, 6, 8, 10, 11, 12})  # le troisième groupe : les enfants, plus petits
 SCENES = {
+    "expert-brocante": dict(fond="fond-brocante", choses="choses-brocante", gens=[("gens-brocante", {8, 11, 12}), MIXTE, ("gens-fete1", {1, 6, 12, 14}), ("gens-fete2", {4, 8, 12, 13})], graine=1, nombre=330, haut=(832, 428, 0), serre=.6, taille=[(428, 56), (928, 90)],
+        elements=[(4, 300, 580, 150), (1, 620, 590, 200), (7, 960, 590, 150), (2, 1290, 610, 130), (6, 1500, 720, 190), (0, 760, 750, 170), (5, 420, 800, 170), (3, 1130, 800, 130), (4, 160, 880, 160), (7, 1420, 895, 160)]),
     "confirme-noel": dict(fond="fond-noel", choses="choses-noel", gens=[("gens-noel1", {11}), ("gens-noel2", {0})], graine=1, nombre=130, haut=(832, 455, 200), serre=.62, taille=[(455, 86), (928, 122)],
         elements=[(0, 832, 650, 225), (1, 420, 640, 190), (2, 1270, 660, 190), (6, 1060, 610, 180), (3, 560, 850, 260), (7, 1140, 880, 230), (4, 190, 850, 150), (5, 1470, 850, 130)], pleins={4}),
     "expert": dict(fond="fond-vigne", choses="choses-vigne", gens=[("gens-vigne", {11}), MIXTE, ("gens-fete1", {1, 6, 12, 14})], graine=2, nombre=400, haut=(832, 312, 0), serre=.6, taille=[(312, 50), (928, 88)],

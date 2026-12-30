@@ -9,7 +9,8 @@
   };
   // Les autres scènes d'un niveau : mêmes réglages, autre lieu.
   const SCENES = { "enfant-plage": "À la plage", "enfant-parc": "Au parc", "enfant-dinos": "Chez les dinosaures", "enfant-neige": "À la neige", "enfant-maison": "À la maison", "enfant-savane": "Dans la savane", "enfant-espace": "Sur la Lune", "enfant-chevaliers": "Chez les chevaliers", "enfant-foret": "Dans la forêt", "enfant-cirque": "Au cirque", "enfant-jardin": "Au potager", "enfant-anniversaire": "À l'anniversaire", "enfant-pirates": "Chez les pirates", "enfant-creche": "À la crèche", "enfant-gare": "À la gare", "enfant-port": "Au port",
-    "confirme-noel": "Au marché de Noël" };
+    "confirme-noel": "Au marché de Noël",
+    "expert-brocante": "À la brocante" };
   for (const [n, lieu] of Object.entries(SCENES)) { const de = n.split("-")[0]; NIVEAUX[n] = { ...NIVEAUX[de], lieu, de }; }
   for (const n of Object.keys(NIVEAUX)) if (!PLANCHES[n]) delete NIVEAUX[n];
   const scenes = (niveau) => { const base = NIVEAUX[niveau].de || niveau; return Object.keys(NIVEAUX).filter((n) => n === base || NIVEAUX[n].de === base); };
