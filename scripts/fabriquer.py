@@ -38,6 +38,7 @@ PLANCHES = {
     "enfant-anniversaire": dict(PETIT, taille=[(400, 135), (900, 235)], o=.5, pose=0, graine=1, objets=["ballons", "cadeau", "popcorn", "nounours", "trompette", "tambour", "glace", "baguette"], sol=[(176, 211, 114), (190, 222, 130)], ombre=[(130, 165, 80)], haut=330),
     "enfant-pirates": dict(PETIT, taille=[(450, 150), (900, 235)], o=.5, pose=6, graine=1, objets=["coffre", "epee", "cle", "couronne", "lanterne", "coquillage", "crabe", "bouee"], sol=[(255, 240, 168), (246, 218, 130)], ombre=[(215, 190, 115)], haut=470),
     "confirme": dict(perso="soso", pose=3, graine=5, taille=[(300, 84), (900, 118)], o=.5, contour=2, visible=(.6, .95), vu=(.72, .95), tete=.95, ecart=190, objets=["parapluie", "cle", "theiere", "glace", "cerfvolant", "moulin", "cloche", "avion"], pieges=[("parapluie", 150), ("theiere", 130), ("glace", 130)], haut=300),
+    "confirme-noel": dict(perso="soso", pose=1, graine=2, taille=[(455, 86), (928, 122)], o=.5, contour=2, visible=(.6, .95), vu=(.72, .95), tete=.95, ecart=180, objets=["bouleneige", "moufle", "patin", "cloche", "lanterne", "tasse", "nounours", "trompette"], pieges=[("moufle", 150), ("tasse", 130), ("lanterne", 220)], haut=500),
     "expert": dict(perso="jojo", pose=3, graine=11, taille=[(312, 50), (928, 88)], o=.5, visible=(.66, .92), ecart=85, vu=(.7, .95), tete=.95, objets=["parapluie", "canard", "cle", "theiere", "chaussette", "appareil", "nounours", "reveil", "chapeau", "trompette", "jumelles", "lettre"], pieges=[("parapluie", 150), ("cle", 90), ("theiere", 130), ("chapeau", 220)], haut=345),
 }
 
@@ -137,7 +138,7 @@ if __name__ == "__main__":
     a = np.array(objets["ballon"]); a[..., 3] = np.where(nd.binary_fill_holes(a[..., 3] > 128), 255, a[..., 3]); objets["ballon"] = Image.fromarray(a)  # le rond blanc du ballon
     utiles = {o for P in PLANCHES.values() for o in P["objets"]}; objets = {n: s for n, s in objets.items() if n in utiles}
     for n, s in objets.items(): c = s.copy(); c.thumbnail((160, 160), Image.LANCZOS); c.save(os.path.join(D, f"objet-{n}.webp"), quality=88)
-    with ProcessPoolExecutor() as file:
+    with ProcessPoolExecutor(3) as file:
         noms = sys.argv[1:] or list(PLANCHES)
         faites = {n: file.submit(fabrique, n, objets) for n in noms}
         for p, d in {P["perso"]: file.submit(poses, P["perso"]) for P in PLANCHES.values()}.items():

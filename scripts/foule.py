@@ -14,6 +14,8 @@ F = 2  # finesse : l'image fait F fois le repère 1664 × 928
 # taille : hauteur d'un habitant selon la hauteur dans l'image ; nombre : habitants à placer ; haut : (x, y, creux) de l'arrondi où commence le sol.
 MIXTE = ("gens-mixte", {1, 7, 13, 14}, {0, 5, 6, 8, 10, 11, 12})  # le troisième groupe : les enfants, plus petits
 SCENES = {
+    "confirme-noel": dict(fond="fond-noel", choses="choses-noel", gens=[("gens-noel1", {11}), ("gens-noel2", {0})], graine=1, nombre=130, haut=(832, 455, 200), serre=.62, taille=[(455, 86), (928, 122)],
+        elements=[(0, 832, 650, 225), (1, 420, 640, 190), (2, 1270, 660, 190), (6, 1060, 610, 180), (3, 560, 850, 260), (7, 1140, 880, 230), (4, 190, 850, 150), (5, 1470, 850, 130)], pleins={4}),
     "expert": dict(fond="fond-vigne", choses="choses-vigne", gens=[("gens-vigne", {11}), MIXTE, ("gens-fete1", {1, 6, 12, 14})], graine=2, nombre=400, haut=(832, 312, 0), serre=.6, taille=[(312, 50), (928, 88)],
         elements=[(3, 250, 400, 380), (3, 1420, 400, 380), (0, 832, 450, 180), (1, 170, 610, 210), (2, 1480, 640, 230), (3, 540, 560, 380), (4, 1190, 560, 130), (5, 930, 760, 330), (6, 400, 830, 210), (3, 1400, 850, 420)]),
     "confirme": dict(fond="fond-fete", choses="choses-fete", gens=[("gens-fete1", {1, 6, 12}), ("gens-fete2", {4, 8, 12, 13}), MIXTE], graine=1, nombre=150, haut=(820, 296, 200), serre=.62, taille=[(300, 84), (900, 118)],
@@ -52,6 +54,8 @@ def compose(nom):
             if i in sauf: continue
             if enfants and i in enfants[0]: petits.add(len(gens))
             gens.append(g)
+    for i in P.get("pleins", ()):  # un dessin blanc à l'intérieur, comme le bonhomme de neige, que le découpage a cru percé
+        a = np.asarray(choses[i]).copy(); a[..., 3] = np.maximum(a[..., 3], nd.binary_fill_holes(a[..., 3] > 128) * 255); choses[i] = Image.fromarray(a)
     pose, zones = [], []
     for i, x, y, w in P["elements"]:
         s = choses[i]; h = w * s.height / s.width; pose.append((y, x, w, h, s, True)); zones.append((x - w / 2, y - h * .72, x + w / 2, y + 4))
