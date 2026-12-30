@@ -10,10 +10,13 @@ from fabriquer import S, L, H
 
 F = 2  # finesse : l'image fait F fois le repère 1664 × 928
 # elements : (numéro sur la planche, x du centre, y du pied, largeur) ; gens : planches d'habitants, avec ceux à écarter
-# parce qu'ils ressemblent trop à Maho, Soso ou Jojo ;
+# parce qu'ils ressemblent trop à Maho, Soso ou Jojo, ou tiennent un objet à trouver ;
 # taille : hauteur d'un habitant selon la hauteur dans l'image ; nombre : habitants à placer ; haut : (x, y, creux) de l'arrondi où commence le sol.
+MIXTE = ("gens-mixte", {1, 7, 13, 14}, {0, 5, 6, 8, 10, 11, 12})  # le troisième groupe : les enfants, plus petits
 SCENES = {
-    "confirme": dict(fond="fond-fete", choses="choses-fete", gens=[("gens-fete1", {1, 6, 12}), ("gens-fete2", {4, 8, 12, 13})], graine=1, nombre=150, haut=(820, 296, 200), serre=.62, taille=[(300, 84), (900, 118)], echelle={},
+    "expert": dict(fond="fond-vigne", choses="choses-vigne", gens=[("gens-vigne", {11}), MIXTE, ("gens-fete1", {1, 6, 12, 14})], graine=2, nombre=400, haut=(832, 312, 0), serre=.6, taille=[(312, 50), (928, 88)],
+        elements=[(3, 250, 400, 380), (3, 1420, 400, 380), (0, 832, 450, 180), (1, 170, 610, 210), (2, 1480, 640, 230), (3, 540, 560, 380), (4, 1190, 560, 130), (5, 930, 760, 330), (6, 400, 830, 210), (3, 1400, 850, 420)]),
+    "confirme": dict(fond="fond-fete", choses="choses-fete", gens=[("gens-fete1", {1, 6, 12}), ("gens-fete2", {4, 8, 12, 13}), MIXTE], graine=1, nombre=150, haut=(820, 296, 200), serre=.62, taille=[(300, 84), (900, 118)],
         elements=[(3, 330, 455, 250), (0, 1260, 520, 300), (6, 800, 440, 170), (1, 150, 700, 210), (2, 1530, 760, 220), (5, 760, 680, 240), (4, 480, 860, 200), (7, 1130, 830, 170)]),
 }
 
@@ -43,7 +46,12 @@ def teinte(s, d):
 
 def compose(nom):
     P = SCENES[nom]; rnd = random.Random(P["graine"]); im = Image.open(os.path.join(S, P["fond"] + ".png")).convert("RGB").resize((L * F, H * F), Image.LANCZOS).convert("RGBA")
-    choses = planche(P["choses"], 20000); gens = [g for f, sauf in P["gens"] for i, g in enumerate(planche(f)) if i not in sauf]; ys, hs = zip(*P["taille"])
+    choses = planche(P["choses"], 20000); gens, petits = [], set(); ys, hs = zip(*P["taille"])
+    for f, sauf, *enfants in P["gens"]:
+        for i, g in enumerate(planche(f)):
+            if i in sauf: continue
+            if enfants and i in enfants[0]: petits.add(len(gens))
+            gens.append(g)
     pose, zones = [], []
     for i, x, y, w in P["elements"]:
         s = choses[i]; h = w * s.height / s.width; pose.append((y, x, w, h, s, True)); zones.append((x - w / 2, y - h * .72, x + w / 2, y + 4))
@@ -57,7 +65,7 @@ def compose(nom):
         loin = lambda i: min([((x - u) ** 2 + (y - v) ** 2) ** .5 for u, v, j in deja if j == i], default=9e9)  # les jumeaux loin l'un de l'autre
         k = max(range(len(ordre)), key=lambda k: min(loin(ordre[k][0]), 330)); i, m = ordre.pop(k); deja.append((x, y, i)); s = gens[i]; pieds.append((x, y)); s = s.transpose(Image.FLIP_LEFT_RIGHT) if m else s
         d = rnd.choice([0, 0, 40, 85, 130, 170, 210]); s = teinte(s, d) if d else s
-        k = h * rnd.uniform(.94, 1.05) * P["echelle"].get(i, 1); pose.append((y, x, k * s.width / s.height, k, s, False))
+        k = h * rnd.uniform(.94, 1.05) * (.74 if i in petits else 1); pose.append((y, x, k * s.width / s.height, k, s, False))
     ombre = Image.new("L", im.size, 0); d = ImageDraw.Draw(ombre)
     for y, x, w, h, s, grand in pose:
         r = (.5 if grand else .42) * w; e = (.09 * h if grand else .055 * h); d.ellipse([(x - r + 3) * F, (y - e) * F, (x + r + 5) * F, (y + e * .8) * F], fill=70)
