@@ -17,6 +17,8 @@ OBJETS = ["parapluie", "canard", "cle", "theiere", "chaussette", "appareil", Non
 OBJETS_1 = ["arrosoir", "botte", "carotte", "bidon", "citrouille", "seau", "pelle", "crabe", "etoile", "bouee", "ballon", "trottinette", "cerfvolant", "glace", "moulin", "os"]
 OBJETS_2 = ["ammonite", "sac", "jumellesnoires", "casque", "moufle", "patin", "tasse", "skis", "cadeau"]
 OBJETS_3 = ["brouette", "mais", "fourche", "cloche", "lunettes", "coquillage", "tongs", "velo", "corde", "avion", "loupe", None, None, "lanterne", "bouleneige", "pelleneige"]
+OBJETS_4 = ["gourde", "tambour", "voiture", None, "telescope", "scaphandre", "etoiledoree", "robot", "soucoupe", "drapeau", "satellite", "outil", "epee", "bouclier", "couronne", "coffre"]
+OBJETS_5 = ["potion", "heaume", None, "ballons", "popcorn", "monocycle", "chaussure", "baguette", None, "champignon", "gland", "panier", "miel", "feuille", "tente", "pommepin"]
 # pose : pose choisie sur la planche du personnage ; taille : hauteur du personnage selon la hauteur dans l'image ;
 # o : taille d'un objet par rapport au personnage ; sol : couleurs du sol ; pieges : objets d'une autre couleur.
 PETIT = dict(perso="maho", taille=[(400, 185), (900, 215)], o=.52, visible=(.999, 1), ecart=165, contour=3, pieges=[])  # commun aux scènes du niveau Enfant : les objets y sont toujours entiers
@@ -27,6 +29,8 @@ PLANCHES = {
     "enfant-dinos": dict(PETIT, interdit=[(490, 240, 630, 720)], pose=6, graine=1, objets=["os", "ammonite", "sac", "jumellesnoires", "casque", "loupe", "lanterne", "appareil"], sol=[(204, 232, 96), (248, 232, 190)], haut=330),
     "enfant-neige": dict(PETIT, taille=[(400, 125), (800, 165), (900, 175)], o=.62, pose=7, graine=5, objets=["moufle", "patin", "tasse", "skis", "cadeau", "lanterne", "bouleneige", "pelleneige"], sol=[(222, 248, 248)], haut=330),
     "enfant-maison": dict(PETIT, pose=4, ou=(770, 890), taille=[(400, 170), (900, 255)], o=.42, ecart=150, graine=2, objets=["nounours", "chaussette", "reveil", "ballon", "avion", "tasse", "lunettes", "cle"], sol=[(250, 232, 196)], haut=300),
+    "enfant-savane": dict(PETIT, taille=[(400, 130), (900, 170)], o=.6, pose=9, graine=1, objets=["jumellesnoires", "casque", "sac", "appareil", "banane", "gourde", "tambour", "voiture"], sol=[(246, 222, 138), (258, 234, 162)], ombre=[(210, 186, 102)], haut=330),
+    "enfant-espace": dict(PETIT, taille=[(420, 165), (900, 215)], o=.5, pose=11, graine=1, objets=["telescope", "scaphandre", "etoiledoree", "robot", "soucoupe", "drapeau", "satellite", "outil"], sol=[(210, 210, 246), (198, 186, 240)], ombre=[(150, 138, 198)], haut=400),
     "confirme": dict(perso="soso", pose=3, graine=5, taille=[(300, 84), (900, 118)], o=.5, contour=2, visible=(.6, .95), vu=(.72, .95), tete=.95, ecart=190, objets=["parapluie", "cle", "theiere", "glace", "cerfvolant", "moulin", "cloche", "avion"], pieges=[("parapluie", 150), ("theiere", 130), ("glace", 130)], haut=300),
     "expert": dict(perso="jojo", pose=3, graine=11, taille=[(312, 50), (928, 88)], o=.5, visible=(.66, .92), ecart=85, vu=(.7, .95), tete=.95, objets=["parapluie", "canard", "cle", "theiere", "chaussette", "appareil", "nounours", "reveil", "chapeau", "trompette", "jumelles", "lettre"], pieges=[("parapluie", 150), ("cle", 90), ("theiere", 130), ("chapeau", 220)], haut=345),
 }
@@ -121,7 +125,7 @@ def fabrique(niveau, objets):
 
 if __name__ == "__main__":
     os.makedirs(D, exist_ok=True); objets = {}
-    for fichier, noms, rangs in (("objets.png", OBJETS, 4), ("objets-1.png", OBJETS_1, 4), ("objets-2.png", OBJETS_2, 3), ("objets-3.png", OBJETS_3, 4)):
+    for fichier, noms, rangs in (("objets.png", OBJETS, 4), ("objets-1.png", OBJETS_1, 4), ("objets-2.png", OBJETS_2, 3), ("objets-3.png", OBJETS_3, 4), ("objets-4.png", OBJETS_4, 4), ("objets-5.png", OBJETS_5, 4)):
         feuille = decoupe(fichier, rangs=rangs, net=noms is not OBJETS); assert len(feuille) == len(noms), (fichier, len(feuille))
         objets.update({n: s for n, s in zip(noms, feuille) if n})
     a = np.array(objets["ballon"]); a[..., 3] = np.where(nd.binary_fill_holes(a[..., 3] > 128), 255, a[..., 3]); objets["ballon"] = Image.fromarray(a)  # le rond blanc du ballon

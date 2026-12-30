@@ -8,7 +8,7 @@
     expert: { nom: "Expert", age: "bons yeux exigés", h: 62, indice: 30, severe: true, lieu: "Aux vendanges", papier: "A3", texte: "Une marée humaine et des pièges partout" },
   };
   // Les autres scènes d'un niveau : mêmes réglages, autre lieu.
-  const SCENES = { "enfant-plage": "À la plage", "enfant-parc": "Au parc", "enfant-dinos": "Chez les dinosaures", "enfant-neige": "À la neige", "enfant-maison": "À la maison" };
+  const SCENES = { "enfant-plage": "À la plage", "enfant-parc": "Au parc", "enfant-dinos": "Chez les dinosaures", "enfant-neige": "À la neige", "enfant-maison": "À la maison", "enfant-savane": "Dans la savane", "enfant-espace": "Sur la Lune" };
   for (const [n, lieu] of Object.entries(SCENES)) NIVEAUX[n] = { ...NIVEAUX.enfant, lieu, de: "enfant" };
   for (const n of Object.keys(NIVEAUX)) if (!PLANCHES[n]) delete NIVEAUX[n];
   const scenes = (niveau) => { const base = NIVEAUX[niveau].de || niveau; return Object.keys(NIVEAUX).filter((n) => n === base || NIVEAUX[n].de === base); };
@@ -21,7 +21,10 @@
     arrosoir: "l'arrosoir", botte: "la botte rouge", carotte: "la carotte", bidon: "le bidon de lait", citrouille: "la citrouille", seau: "le seau", pelle: "la pelle", etoile: "l'étoile de mer", bouee: "la bouée",
     ballon: "le ballon", trottinette: "la trottinette", glace: "la glace", moulin: "le moulin à vent", os: "l'os", ammonite: "l'ammonite", sac: "le sac à dos", jumellesnoires: "les jumelles", casque: "le casque d'explorateur", moufle: "la moufle", patin: "le patin à glace", tasse: "le chocolat chaud", skis: "les skis", cadeau: "le cadeau",
     brouette: "la brouette", mais: "le maïs", fourche: "la fourche", lunettes: "les lunettes de soleil", coquillage: "le coquillage", velo: "le vélo", corde: "la corde à sauter", avion: "l'avion en papier",
-    cloche: "la cloche", loupe: "la loupe", lanterne: "la lanterne", bouleneige: "la boule à neige", pelleneige: "la pelle à neige" };
+    cloche: "la cloche", loupe: "la loupe", lanterne: "la lanterne", bouleneige: "la boule à neige", pelleneige: "la pelle à neige",
+    gourde: "la gourde verte", tambour: "le tambour", voiture: "la voiture verte", telescope: "le télescope", scaphandre: "le casque d'astronaute", etoiledoree: "l'étoile qui sourit", robot: "le robot bleu", soucoupe: "la soucoupe volante", drapeau: "le drapeau rouge", satellite: "le satellite", outil: "la clé à molette",
+    epee: "l'épée", bouclier: "le bouclier", couronne: "la couronne", coffre: "le coffre au trésor", potion: "la potion violette", heaume: "le casque de chevalier", ballons: "les ballons de baudruche", popcorn: "le pop-corn", monocycle: "le monocycle", chaussure: "la chaussure jaune", baguette: "la baguette magique",
+    champignon: "le champignon", gland: "le gland", panier: "le panier", miel: "le pot de miel", feuille: "la feuille", tente: "la tente", pommepin: "la pomme de pin" };
   const heros = (niveau) => HEROS[PLANCHES[niveau].perso];
   const nomDe = (niveau, c) => c.id === "heros" ? heros(niveau).nom : NOMS[c.id];
   const icone = (niveau, c) => `<img src="planches/${c.id === "heros" ? PLANCHES[niveau].perso : "objet-" + c.id}.webp" alt="">`;

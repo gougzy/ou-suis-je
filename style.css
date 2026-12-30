@@ -34,8 +34,8 @@ button:disabled { opacity: .35; cursor: default; }
 .carte .perso { position: absolute; right: .6rem; bottom: 100%; height: 6.2rem; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff); }
 .carte .perso[src$="soso.webp"] { scale: -1 1; } /* retournée pour regarder de l'autre côté */
 .carte .lieu { font-weight: 700; }
-.carte .scenes { display: flex; gap: .3rem; }
-.scenes button { position: relative; flex: 1; min-width: 0; height: 44px; padding: 0; overflow: hidden; border-width: 2px; }
+.carte .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: .3rem; }
+.scenes button { position: relative; min-width: 0; height: 44px; padding: 0; overflow: hidden; border-width: 2px; }
 .scenes img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .scenes [aria-pressed="true"] { border: 4px solid var(--rouge); }
 .scenes .fait::after { content: "✓"; position: absolute; right: 0; top: 0; padding: .1rem .2rem; font-size: .75rem; line-height: 1; color: #fff; background: var(--vert); }
