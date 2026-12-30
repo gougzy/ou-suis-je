@@ -11,9 +11,17 @@
   const SCENES = { "enfant-plage": "À la plage", "enfant-parc": "Au parc", "enfant-dinos": "Chez les dinosaures", "enfant-neige": "À la neige", "enfant-maison": "À la maison", "enfant-savane": "Dans la savane", "enfant-espace": "Sur la Lune", "enfant-chevaliers": "Chez les chevaliers", "enfant-foret": "Dans la forêt", "enfant-cirque": "Au cirque", "enfant-jardin": "Au potager", "enfant-anniversaire": "À l'anniversaire", "enfant-pirates": "Chez les pirates", "enfant-creche": "À la crèche", "enfant-gare": "À la gare", "enfant-port": "Au port", "enfant-zoo": "Au zoo", "enfant-chantier": "Au chantier", "enfant-piscine": "À la piscine", "enfant-marche": "Au marché", "enfant-sirene": "Chez la sirène", "enfant-camping": "Au camping", "enfant-aeroport": "À l'aéroport", "enfant-halloween": "À Halloween", "enfant-pompiers": "Chez les pompiers", "enfant-banquise": "Sur la banquise", "enfant-desert": "Dans le désert",
     "confirme-noel": "Au marché de Noël", "confirme-plage": "À la plage en plein été", "confirme-ski": "À la station de ski",
     "expert-brocante": "À la brocante", "expert-foraine": "À la fête foraine" };
+  // Le menu Enfant est rangé par thèmes ; « Scène suivante » suit le même ordre.
+  const THEMES = {
+    "Nature": ["enfant", "enfant-foret", "enfant-jardin", "enfant-savane", "enfant-zoo", "enfant-banquise", "enfant-desert"],
+    "Vacances": ["enfant-plage", "enfant-piscine", "enfant-neige", "enfant-camping", "enfant-gare", "enfant-port", "enfant-aeroport"],
+    "En ville": ["enfant-maison", "enfant-creche", "enfant-parc", "enfant-marche", "enfant-pompiers", "enfant-chantier"],
+    "Fêtes": ["enfant-anniversaire", "enfant-cirque", "enfant-halloween"],
+    "Aventure": ["enfant-chevaliers", "enfant-pirates", "enfant-sirene", "enfant-dinos", "enfant-espace"] };
+  const RANG = Object.values(THEMES).flat(), theme = (n) => Object.keys(THEMES).find((t) => THEMES[t].includes(n));
   for (const [n, lieu] of Object.entries(SCENES)) { const de = n.split("-")[0]; NIVEAUX[n] = { ...NIVEAUX[de], lieu, de }; }
   for (const n of Object.keys(NIVEAUX)) if (!PLANCHES[n]) delete NIVEAUX[n];
-  const scenes = (niveau) => { const base = NIVEAUX[niveau].de || niveau; return Object.keys(NIVEAUX).filter((n) => n === base || NIVEAUX[n].de === base); };
+  const scenes = (niveau) => { const base = NIVEAUX[niveau].de || niveau; return Object.keys(NIVEAUX).filter((n) => n === base || NIVEAUX[n].de === base).sort((a, b) => RANG.indexOf(a) - RANG.indexOf(b)); };
   const HEROS = {
     maho: { nom: "Maho", signe: "chemise à carreaux, salopette bleue et bavoir" },
     soso: { nom: "Soso", signe: "grands cheveux bouclés, veste en jean et pantalon rouge" },
@@ -44,7 +52,9 @@
     $("partie").hidden = true; $("accueil").hidden = false;
     $("cartes").innerHTML = Object.keys(NIVEAUX).filter((n) => !NIVEAUX[n].de).map((base) => {
       const autres = scenes(base), id = autres.includes(memoire.choix?.[base]) ? memoire.choix[base] : base, v = NIVEAUX[id];
-      const choix = autres.length < 2 ? "" : `<div class="scenes" role="group" aria-label="Choisir la scène">${autres.map((n) => `<button data-scene="${n}" aria-pressed="${n === id}" aria-label="${NIVEAUX[n].lieu}${etat(n)?.fini ? ", trouvé" : ""}" title="${NIVEAUX[n].lieu}"${etat(n)?.fini ? ' class="fait"' : ""}><img src="planches/${n}-petit.webp" alt=""></button>`).join("")}</div>`;
+      const t = theme(id), rayon = t ? autres.filter((n) => theme(n) === t) : autres;
+      const themes = !t ? "" : `<div class="themes" role="group" aria-label="Choisir un thème">${Object.keys(THEMES).map((x) => { const fini = THEMES[x].every((n) => !NIVEAUX[n] || etat(n)?.fini); return `<button data-theme="${x}" aria-pressed="${x === t}"${fini ? ` aria-label="${x}, tout trouvé"` : ""}>${x}${fini ? " ✓" : ""}</button>`; }).join("")}</div>`;
+      const choix = autres.length < 2 ? "" : `${themes}<div class="scenes" role="group" aria-label="Choisir la scène">${rayon.map((n) => `<button data-scene="${n}" aria-pressed="${n === id}" aria-label="${NIVEAUX[n].lieu}${etat(n)?.fini ? ", trouvé" : ""}" title="${NIVEAUX[n].lieu}"${etat(n)?.fini ? ' class="fait"' : ""}><img src="planches/${n}-petit.webp" alt=""></button>`).join("")}</div>`;
       const m = etat(id), nb = PLANCHES[id].cibles.length, etiquette = m?.fini ? `✓ Trouvé${!v.petit ? " en " + duree(m.t) : ""}` : m?.trouves.length ? `En cours : ${m.trouves.length} sur ${nb}` : "";
       return `<li class="carte"><div class="apercu"><img src="planches/${id}-petit.webp" alt="">${etiquette ? `<span>${etiquette}</span>` : ""}</div><div><img class="perso" src="planches/${PLANCHES[id].perso}.webp" alt=""><h2>${v.nom}<small>${v.age}</small></h2><p class="lieu">Trouve ${heros(id).nom} ${v.lieu[0].toLowerCase() + v.lieu.slice(1)}</p><p>${v.texte}. ${nb} choses à trouver.</p>${choix}<div class="actions"><button class="fort" data-jouer="${id}">${m?.fini ? "Revoir" : m?.trouves.length ? "Continuer" : "Jouer"}</button><button data-imprimer="${id}">Imprimer</button></div></div></li>`;
     }).join("");
@@ -53,7 +63,12 @@
     memoire.choix = { ...memoire.choix, [NIVEAUX[id].de || id]: id }; garde(); accueil();
     $("cartes").querySelector(`[data-scene="${id}"]`)?.focus({ preventScroll: true });
   }
-  $("cartes").onclick = (ev) => { const b = ev.target.closest("button"); if (b?.dataset.scene) choisit(b.dataset.scene); else if (b?.dataset.jouer) location.hash = b.dataset.jouer; else if (b?.dataset.imprimer) ouvrePapier(b.dataset.imprimer); };
+  // Un thème s'ouvre sur sa première scène pas encore trouvée.
+  function ouvreTheme(t) {
+    const liste = THEMES[t].filter((n) => NIVEAUX[n]); choisit(liste.find((n) => !etat(n)?.fini) || liste[0]);
+    $("cartes").querySelector(`[data-theme="${t}"]`)?.focus({ preventScroll: true });
+  }
+  $("cartes").onclick = (ev) => { const b = ev.target.closest("button"); if (b?.dataset.theme) ouvreTheme(b.dataset.theme); else if (b?.dataset.scene) choisit(b.dataset.scene); else if (b?.dataset.jouer) location.hash = b.dataset.jouer; else if (b?.dataset.imprimer) ouvrePapier(b.dataset.imprimer); };
 
   /* ---------- La partie ---------- */
   let P = null; // { niveau, scene: { cibles, pieges }, m, vise, indice }

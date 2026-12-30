@@ -16,4 +16,6 @@ for (const [n, P] of Object.entries(w.PLANCHES)) {
   console.log(`${n} : ${P.cibles.length} à trouver, ${P.pieges.length} pièges`);
 }
 for (const [, n] of jeu.matchAll(/"((?:enfant|confirme|expert)-[a-z]+)": "/g)) if (!w.PLANCHES[n]) dit(`${n} : au menu, mais sans planche`);
+const rayons = jeu.slice(jeu.indexOf("const THEMES"), jeu.indexOf("const RANG"));
+for (const n of Object.keys(w.PLANCHES)) if (n.startsWith("enfant") && rayons.split(`"${n}"`).length !== 2) dit(`${n} : doit être dans un thème, et un seul`);
 console.log(soucis + " souci(s)"); process.exit(soucis ? 1 : 0);
