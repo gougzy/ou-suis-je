@@ -19,7 +19,9 @@
   };
   const NOMS = { parapluie: "le parapluie rouge", canard: "le canard jaune", cle: "la clé bleue", theiere: "la théière verte", chaussette: "la chaussette rayée", appareil: "l'appareil photo", nounours: "le nounours", reveil: "le réveil", banane: "la banane", chapeau: "le chapeau violet", trompette: "la trompette", cerfvolant: "le cerf-volant", crabe: "le crabe", jumelles: "les jumelles", lettre: "la lettre",
     arrosoir: "l'arrosoir", botte: "la botte rouge", carotte: "la carotte", bidon: "le bidon de lait", citrouille: "la citrouille", seau: "le seau", pelle: "la pelle", etoile: "l'étoile de mer", bouee: "la bouée",
-    ballon: "le ballon", trottinette: "la trottinette", glace: "la glace", moulin: "le moulin à vent", os: "l'os", ammonite: "l'ammonite", sac: "le sac à dos", jumellesnoires: "les jumelles", casque: "le casque d'explorateur", moufle: "la moufle", patin: "le patin à glace", tasse: "le chocolat chaud", skis: "les skis", cadeau: "le cadeau" };
+    ballon: "le ballon", trottinette: "la trottinette", glace: "la glace", moulin: "le moulin à vent", os: "l'os", ammonite: "l'ammonite", sac: "le sac à dos", jumellesnoires: "les jumelles", casque: "le casque d'explorateur", moufle: "la moufle", patin: "le patin à glace", tasse: "le chocolat chaud", skis: "les skis", cadeau: "le cadeau",
+    brouette: "la brouette", mais: "le maïs", fourche: "la fourche", lunettes: "les lunettes de soleil", coquillage: "le coquillage", velo: "le vélo", corde: "la corde à sauter", avion: "l'avion en papier",
+    loupe: "la loupe", lanterne: "la lanterne", bouleneige: "la boule à neige", pelleneige: "la pelle à neige" };
   const heros = (niveau) => HEROS[PLANCHES[niveau].perso];
   const nomDe = (niveau, c) => c.id === "heros" ? heros(niveau).nom : NOMS[c.id];
   const icone = (niveau, c) => `<img src="planches/${c.id === "heros" ? PLANCHES[niveau].perso : "objet-" + c.id}.webp" alt="">`;
