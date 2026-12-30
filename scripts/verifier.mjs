@@ -15,4 +15,5 @@ for (const [n, P] of Object.entries(w.PLANCHES)) {
   for (const p of P.pieges) if (!P.cibles.some((c) => c.id === p.id)) dit(`${n} : piège ${p.id} sans objet correspondant`);
   console.log(`${n} : ${P.cibles.length} à trouver, ${P.pieges.length} pièges`);
 }
+for (const [, n] of jeu.matchAll(/"((?:enfant|confirme|expert)-[a-z]+)": "/g)) if (!w.PLANCHES[n]) dit(`${n} : au menu, mais sans planche`);
 console.log(soucis + " souci(s)"); process.exit(soucis ? 1 : 0);
