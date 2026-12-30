@@ -47,17 +47,14 @@ button:disabled { opacity: .35; cursor: default; }
 #diaporama img { display: block; width: 100%; height: auto; }
 .commandes { display: flex; align-items: center; justify-content: center; gap: .6rem; }
 .commandes .pause { min-width: 6rem; }
-.points { display: flex; gap: .5rem; order: -1; margin-right: auto; }
-.points i { width: .9rem; height: .9rem; border: 3px solid var(--noir); border-radius: 50%; }
-.points .actif { background: var(--noir); }
+.points { order: -1; margin-right: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
 #diaporama.plein { position: fixed; inset: 0; z-index: 10; margin: 0; gap: 0; grid-template-rows: minmax(0, 1fr) auto; background: var(--noir); }
 .plein h2 { display: none; }
 #diaporama.plein ul { border: 0; border-radius: 0; background: none; }
 .plein li { height: 100%; }
 #diaporama.plein img { height: 100%; object-fit: contain; }
 .plein .commandes { padding: .6rem max(.8rem, env(safe-area-inset-right)) max(.6rem, env(safe-area-inset-bottom)) max(.8rem, env(safe-area-inset-left)); }
-.plein .points i { border-color: #fff; }
-.plein .points .actif { background: #fff; }
+.plein .points { color: #fff; }
 /* ---------- La partie : la scène occupe tout l'écran, la liste se met en bas ou à droite ---------- */
 #partie { position: fixed; inset: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); background: var(--noir); padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .barre { display: flex; align-items: center; gap: .4rem; padding: .4rem; color: #fff; }

@@ -6,7 +6,6 @@
   let marche = !calme.matches, plein = false, visible = false, survol = false, minuterie = 0, cible = 0, repos = 0;
   const ici = () => Math.round(piste.scrollLeft / piste.clientWidth);
   const va = (i, net) => { cible = (i + vues.length) % vues.length; piste.scrollTo({ left: cible * piste.clientWidth, behavior: net || calme.matches ? "instant" : "smooth" }); };
-  points.append(...vues.map(() => document.createElement("i")));
 
   function regle() {
     clearInterval(minuterie);
@@ -14,7 +13,7 @@
     pause.textContent = plein && marche ? "Pause" : "Lecture";
   }
   const arrete = () => { marche = false; regle(); };
-  const marque = () => [...points.children].forEach((p, i) => p.classList.toggle("actif", i === ici()));
+  const marque = () => { points.textContent = `${ici() + 1} / ${vues.length}`; };
 
   // Le vrai plein écran n'existe pas partout (iPhone) : l'album couvre alors simplement la page.
   function ouvre() {
