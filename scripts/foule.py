@@ -14,6 +14,8 @@ F = 2  # finesse : l'image fait F fois le repère 1664 × 928
 # taille : hauteur d'un habitant selon la hauteur dans l'image ; nombre : habitants à placer ; haut : (x, y, creux) de l'arrondi où commence le sol.
 MIXTE = ("gens-mixte", {1, 7, 13, 14}, {0, 5, 6, 8, 10, 11, 12})  # le troisième groupe : les enfants, plus petits
 SCENES = {
+    "confirme-ski": dict(fond="fond-ski", choses="choses-ski", gens=[("gens-ski", {0, 14}), ("gens-noel1", {10, 11, 14}), ("gens-noel2", {0, 13, 14})], graine=1, nombre=125, haut=(832, 450, 0), serre=.62, taille=[(450, 86), (928, 122)],
+        elements=[(0, 400, 600, 240), (1, 860, 640, 130), (5, 1260, 600, 190), (3, 90, 640, 140), (3, 1560, 620, 140), (2, 620, 850, 230), (6, 230, 860, 170), (7, 1130, 860, 150), (8, 880, 880, 90), (4, 1440, 860, 210)]),
     "expert-foraine": dict(fond="fond-foraine", choses="choses-foraine", gens=[("gens-foraine1", {1, 2, 4}), MIXTE, ("gens-fete1", {1, 6, 12, 14}), ("gens-fete2", {4, 8, 12, 13}), ("gens-brocante", {8, 11, 12})], graine=1, nombre=330, haut=(832, 420, 110), serre=.6, taille=[(420, 56), (928, 90)],
         elements=[(0, 832, 640, 290), (1, 430, 610, 200), (2, 1190, 600, 140), (3, 1500, 660, 140), (3, 610, 810, 140), (4, 1340, 850, 180), (5, 240, 830, 190), (6, 1060, 860, 120)]),
     "confirme-plage": dict(fond="fond-plage", choses="choses-plage", gens=[("gens-plage1", {0, 1, 2, 4, 5, 9, 11}), ("gens-plage2", set()), MIXTE], graine=1, nombre=130, haut=(832, 455, 0), serre=.62, taille=[(455, 86), (928, 122)],
