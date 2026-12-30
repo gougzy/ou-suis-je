@@ -8,7 +8,7 @@
     expert: { nom: "Expert", age: "bons yeux exigés", h: 62, indice: 30, severe: true, lieu: "Aux vendanges", papier: "A3", texte: "Une marée humaine et des pièges partout" },
   };
   // Les autres scènes d'un niveau : mêmes réglages, autre lieu.
-  const SCENES = { "enfant-plage": "À la plage", "enfant-parc": "Au parc", "enfant-dinos": "Chez les dinosaures", "enfant-neige": "À la neige", "enfant-maison": "À la maison", "enfant-savane": "Dans la savane", "enfant-espace": "Sur la Lune", "enfant-chevaliers": "Chez les chevaliers", "enfant-foret": "Dans la forêt", "enfant-cirque": "Au cirque", "enfant-jardin": "Au potager", "enfant-anniversaire": "À l'anniversaire" };
+  const SCENES = { "enfant-plage": "À la plage", "enfant-parc": "Au parc", "enfant-dinos": "Chez les dinosaures", "enfant-neige": "À la neige", "enfant-maison": "À la maison", "enfant-savane": "Dans la savane", "enfant-espace": "Sur la Lune", "enfant-chevaliers": "Chez les chevaliers", "enfant-foret": "Dans la forêt", "enfant-cirque": "Au cirque", "enfant-jardin": "Au potager", "enfant-anniversaire": "À l'anniversaire", "enfant-pirates": "Chez les pirates" };
   for (const [n, lieu] of Object.entries(SCENES)) NIVEAUX[n] = { ...NIVEAUX.enfant, lieu, de: "enfant" };
   for (const n of Object.keys(NIVEAUX)) if (!PLANCHES[n]) delete NIVEAUX[n];
   const scenes = (niveau) => { const base = NIVEAUX[niveau].de || niveau; return Object.keys(NIVEAUX).filter((n) => n === base || NIVEAUX[n].de === base); };
