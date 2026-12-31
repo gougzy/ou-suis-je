@@ -33,9 +33,10 @@ button:disabled { opacity: .35; cursor: default; }
 .carte h2 small { font: 600 .85rem system-ui, sans-serif; margin-left: .3rem; }
 .carte .perso { position: absolute; right: .6rem; bottom: 100%; height: 6.2rem; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff); }
 .carte .lieu { font-weight: 700; }
-.themes { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3rem; } /* trois thèmes, puis deux */
-.themes button { grid-column: span 2; min-width: 0; padding: .3rem .5rem; font-size: .9rem; border-width: 2px; white-space: nowrap; }
+.themes { container-type: inline-size; display: grid; grid-template-columns: repeat(6, 1fr); gap: .3rem; } /* trois thèmes, puis deux */
+.themes button { grid-column: span 2; min-width: 0; padding: .3rem .2rem; font-size: .9rem; border-width: 2px; white-space: nowrap; }
 .themes button:nth-child(n + 4) { grid-column: span 3; }
+@container (max-width: 18.5rem) { .themes button { grid-column: span 3; } .themes button:last-child { grid-column: span 6; } } /* carte étroite : deux par ligne */
 .themes [aria-pressed="true"] { color: #fff; background: var(--noir); }
 .carte .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: .3rem; }
 .scenes button { position: relative; min-width: 0; height: 44px; padding: 0; overflow: hidden; border-width: 2px; }
