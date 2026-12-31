@@ -22,8 +22,14 @@ def contours(a, f, nuit=False):
     t[(l > 0) & (nb[l] < (14 if f < 1.5 else 7))] = 0
     return Image.fromarray((255 * (1 - np.clip(t, 0, 1))).astype("uint8"))
 
+def colorie(n, a, f):
+    """Écrit la version à colorier ; un dessin au trait déjà fait (sources/coloriages) passe devant."""
+    s, c = os.path.join(D, "..", "sources", "coloriages", n + ".png"), os.path.join(D, n + "-colorier.webp")
+    if os.path.exists(s): Image.open(s).convert("L").save(c, lossless=True, method=4)
+    else: contours(a, f, "espace" in n).save(c, quality=80, method=4)
+
 def refait(n):
-    im = Image.open(os.path.join(D, n + ".webp")).convert("RGB"); contours(np.asarray(im), im.width / 1664, "espace" in n).save(os.path.join(D, n + "-colorier.webp"), quality=80, method=4); return n
+    im = Image.open(os.path.join(D, n + ".webp")).convert("RGB"); colorie(n, np.asarray(im), im.width / 1664); return n
 
 if __name__ == "__main__":
     noms = sys.argv[1:] or sorted(os.path.basename(p)[:-14] for p in glob.glob(os.path.join(D, "*-colorier.webp")))

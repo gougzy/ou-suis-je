@@ -10,7 +10,10 @@
   function regle() {
     clearInterval(minuterie);
     if (marche && !document.hidden && (plein || (visible && !survol))) minuterie = setInterval(() => va(cible + 1), 5000);
-    pause.textContent = plein && marche ? "Pause" : "Lecture";
+    const joue = plein && marche;
+    pause.classList.toggle("joue", joue);
+    pause.title = joue ? "Pause" : plein ? "Lecture" : "Lecture en plein écran";
+    pause.setAttribute("aria-label", pause.title);
   }
   const arrete = () => { marche = false; regle(); };
   const marque = () => { points.textContent = `${ici() + 1} / ${vues.length}`; };

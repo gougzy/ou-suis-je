@@ -8,26 +8,27 @@
     expert: { nom: "Expert", age: "bons yeux exigés", h: 62, indice: 30, severe: true, lieu: "Aux vendanges", papier: "A3", texte: "Une marée humaine et des pièges partout" },
   };
   // Les autres scènes d'un niveau : mêmes réglages, autre lieu.
-  const SCENES = { "enfant-plage": "À la plage", "enfant-parc": "Au parc", "enfant-dinos": "Chez les dinosaures", "enfant-neige": "À la neige", "enfant-maison": "À la maison", "enfant-savane": "Dans la savane", "enfant-espace": "Sur la Lune", "enfant-chevaliers": "Chez les chevaliers", "enfant-foret": "Dans la forêt", "enfant-cirque": "Au cirque", "enfant-jardin": "Au potager", "enfant-anniversaire": "À l'anniversaire", "enfant-pirates": "Chez les pirates", "enfant-creche": "À la crèche", "enfant-gare": "À la gare", "enfant-port": "Au port", "enfant-zoo": "Au zoo", "enfant-chantier": "Au chantier", "enfant-piscine": "À la piscine", "enfant-marche": "Au marché", "enfant-sirene": "Chez la sirène", "enfant-camping": "Au camping", "enfant-aeroport": "À l'aéroport", "enfant-halloween": "À Halloween", "enfant-pompiers": "Chez les pompiers", "enfant-banquise": "Sur la banquise", "enfant-desert": "Dans le désert",
-    "confirme-noel": "Au marché de Noël", "confirme-plage": "À la plage en plein été", "confirme-ski": "À la station de ski",
-    "expert-brocante": "À la brocante", "expert-foraine": "À la fête foraine" };
+  const SCENES = { "enfant-plage": "À la plage", "enfant-parc": "Au parc", "enfant-dinos": "Chez les dinosaures", "enfant-neige": "À la neige", "enfant-maison": "À la maison", "enfant-savane": "Dans la savane", "enfant-espace": "Sur la Lune", "enfant-chevaliers": "Chez les chevaliers", "enfant-foret": "Dans la forêt", "enfant-cirque": "Au cirque", "enfant-jardin": "Au potager", "enfant-anniversaire": "À l'anniversaire", "enfant-pirates": "Chez les pirates", "enfant-creche": "À la crèche", "enfant-gare": "À la gare", "enfant-port": "Au port", "enfant-zoo": "Au zoo", "enfant-chantier": "Au chantier", "enfant-piscine": "À la piscine", "enfant-marche": "Au marché", "enfant-sirene": "Chez la sirène", "enfant-camping": "Au camping", "enfant-aeroport": "À l'aéroport", "enfant-halloween": "À Halloween", "enfant-pompiers": "Chez les pompiers", "enfant-banquise": "Sur la banquise", "enfant-desert": "Dans le désert", "enfant-ecole": "À l'école", "enfant-noel": "Chez le père Noël", "enfant-carnaval": "Au carnaval", "enfant-paques": "À la chasse aux œufs", "enfant-kermesse": "À la kermesse", "enfant-farwest": "Au Far West", "enfant-jungle": "Dans la jungle",
+    "confirme-noel": "Au marché de Noël", "confirme-plage": "À la plage en plein été", "confirme-ski": "À la station de ski", "confirme-musique": "Au festival de musique", "confirme-mariage": "Au grand mariage", "confirme-fleurs": "À la fête des fleurs", "confirme-aquatique": "Au parc aquatique", "confirme-medievale": "À la fête médiévale", "confirme-gare": "À la gare un jour de départ", "confirme-cirque": "Au grand cirque", "confirme-japon": "Au Japon",
+    "expert-brocante": "À la brocante", "expert-foraine": "À la fête foraine", "expert-carnaval": "Au grand carnaval", "expert-port": "À la fête du port", "expert-marche": "Au grand marché", "expert-sport": "Aux olympiades", "expert-agricole": "À la foire agricole", "expert-montgolfieres": "Aux montgolfières", "expert-pirates": "Chez les pirates", "expert-vapeur": "Au rendez-vous des vieilles machines", "expert-guinguette": "À la guinguette" };
   // Le menu Enfant est rangé par thèmes ; « Scène suivante » suit le même ordre.
   const THEMES = {
     "Nature": ["enfant", "enfant-foret", "enfant-jardin", "enfant-savane", "enfant-zoo", "enfant-banquise", "enfant-desert"],
     "Vacances": ["enfant-plage", "enfant-piscine", "enfant-neige", "enfant-camping", "enfant-gare", "enfant-port", "enfant-aeroport"],
-    "En ville": ["enfant-maison", "enfant-creche", "enfant-parc", "enfant-marche", "enfant-pompiers", "enfant-chantier"],
-    "Fêtes": ["enfant-anniversaire", "enfant-cirque", "enfant-halloween"],
-    "Aventure": ["enfant-chevaliers", "enfant-pirates", "enfant-sirene", "enfant-dinos", "enfant-espace"] };
+    "En ville": ["enfant-maison", "enfant-creche", "enfant-parc", "enfant-marche", "enfant-pompiers", "enfant-chantier", "enfant-ecole"],
+    "Fêtes": ["enfant-anniversaire", "enfant-cirque", "enfant-carnaval", "enfant-paques", "enfant-kermesse", "enfant-halloween", "enfant-noel"],
+    "Aventure": ["enfant-chevaliers", "enfant-pirates", "enfant-sirene", "enfant-dinos", "enfant-espace", "enfant-farwest", "enfant-jungle"] };
   const RANG = Object.values(THEMES).flat(), theme = (n) => Object.keys(THEMES).find((t) => THEMES[t].includes(n));
   for (const [n, lieu] of Object.entries(SCENES)) { const de = n.split("-")[0]; NIVEAUX[n] = { ...NIVEAUX[de], lieu, de }; }
   for (const n of Object.keys(NIVEAUX)) if (!PLANCHES[n]) delete NIVEAUX[n];
   const scenes = (niveau) => { const base = NIVEAUX[niveau].de || niveau; return Object.keys(NIVEAUX).filter((n) => n === base || NIVEAUX[n].de === base).sort((a, b) => RANG.indexOf(a) - RANG.indexOf(b)); };
   const HEROS = {
     maho: { nom: "Maho", signe: "chemise à carreaux, salopette bleue et bavoir" },
-    soso: { nom: "Soso", signe: "grands cheveux bouclés, veste en jean et pantalon rouge" },
-    jojo: { nom: "Jojo", signe: "chapeau à bouchons, barbe blanche et tablier marron" },
+    soso: { nom: "Soso", signe: "couronne de lierre, grands cheveux bouclés et tablier crème" },
+    jojo: { nom: "Jojo", signe: "barbe blanche, moustache qui rebique et tablier marron" },
   };
-  const NOMS = { parapluie: "le parapluie rouge", canard: "le canard jaune", cle: "la clé bleue", theiere: "la théière verte", chaussette: "la chaussette rayée", appareil: "l'appareil photo", nounours: "le nounours", reveil: "le réveil", banane: "la banane", chapeau: "le chapeau violet", trompette: "la trompette", cerfvolant: "le cerf-volant", crabe: "le crabe", jumelles: "les jumelles", lettre: "la lettre",
+  const NOMS = { cartable: "le cartable", crayon: "le crayon géant", livre: "le livre", oeuf: "l'œuf de Pâques", masque: "le masque", sherif: "l'étoile de shérif", fer: "le fer à cheval", lasso: "le lasso", guitare: "la guitare", micro: "le micro", bouquet: "le bouquet", gateau: "la part de gâteau", valise: "la valise", boussole: "la boussole", coupe: "la coupe", eventail: "l'éventail",
+    parapluie: "le parapluie rouge", canard: "le canard jaune", cle: "la clé bleue", theiere: "la théière verte", chaussette: "la chaussette rayée", appareil: "l'appareil photo", nounours: "le nounours", reveil: "le réveil", banane: "la banane", chapeau: "le chapeau violet", trompette: "la trompette", cerfvolant: "le cerf-volant", crabe: "le crabe", jumelles: "les jumelles", lettre: "la lettre",
     arrosoir: "l'arrosoir", botte: "la botte rouge", carotte: "la carotte", bidon: "le bidon de lait", citrouille: "la citrouille", seau: "le seau", pelle: "la pelle", etoile: "l'étoile de mer", bouee: "la bouée",
     ballon: "le ballon", trottinette: "la trottinette", glace: "la glace à la fraise", moulin: "le moulin à vent", os: "l'os", ammonite: "l'ammonite", sac: "le sac à dos", jumellesnoires: "les jumelles", casque: "le casque d'explorateur", moufle: "la moufle rouge", patin: "le patin à glace", tasse: "la tasse verte", skis: "les skis", cadeau: "le cadeau",
     brouette: "la brouette", mais: "le maïs", fourche: "la fourche", lunettes: "les lunettes de soleil", coquillage: "le coquillage", velo: "le vélo", corde: "la corde à sauter", avion: "l'avion en papier",
@@ -36,8 +37,10 @@
     epee: "l'épée", bouclier: "le bouclier", couronne: "la couronne", coffre: "le coffre au trésor", potion: "la potion violette", heaume: "le casque de chevalier", ballons: "les ballons de baudruche", popcorn: "le pop-corn", monocycle: "le monocycle", chaussure: "la chaussure jaune", baguette: "la baguette magique",
     champignon: "le champignon", gland: "le gland", panier: "le panier", miel: "le pot de miel", feuille: "la feuille", tente: "la tente", pommepin: "la pomme de pin" };
   const heros = (niveau) => HEROS[PLANCHES[niveau].perso];
-  const nomDe = (niveau, c) => c.id === "heros" ? heros(niveau).nom : NOMS[c.id];
-  const icone = (niveau, c) => `<img src="planches/${c.id === "heros" ? PLANCHES[niveau].perso : "objet-" + c.id}.webp" alt="">`;
+  const TOUS = "Maho, Soso, Jojo", choses = (niveau) => PLANCHES[niveau].cibles.filter((c) => !quiEst(niveau, c)).length;
+  const quiEst = (niveau, c) => c.id === "heros" ? PLANCHES[niveau].perso : HEROS[c.id] ? c.id : ""; // les trois personnages sont à trouver partout
+  const nomDe = (niveau, c) => HEROS[quiEst(niveau, c)]?.nom || NOMS[c.id];
+  const icone = (niveau, c) => `<img src="planches/${quiEst(niveau, c) ? quiEst(niveau, c) + "-tete" : "objet-" + c.id}.webp" alt="">`;
   const duree = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 
   // Une partie en cours est oubliée si sa planche a été refabriquée depuis.
@@ -56,7 +59,7 @@
       const themes = !t ? "" : `<div class="themes" role="group" aria-label="Choisir un thème">${Object.keys(THEMES).map((x) => { const fini = THEMES[x].every((n) => !NIVEAUX[n] || etat(n)?.fini); return `<button data-theme="${x}" aria-pressed="${x === t}"${fini ? ` aria-label="${x}, tout trouvé"` : ""}>${x}${fini ? " ✓" : ""}</button>`; }).join("")}</div>`;
       const choix = autres.length < 2 ? "" : `${themes}<div class="scenes" role="group" aria-label="Choisir la scène">${rayon.map((n) => `<button data-scene="${n}" aria-pressed="${n === id}" aria-label="${NIVEAUX[n].lieu}${etat(n)?.fini ? ", trouvé" : ""}" title="${NIVEAUX[n].lieu}"${etat(n)?.fini ? ' class="fait"' : ""}><img src="planches/${n}-petit.webp" alt=""></button>`).join("")}</div>`;
       const m = etat(id), nb = PLANCHES[id].cibles.length, etiquette = m?.fini ? `✓ Trouvé${!v.petit ? " en " + duree(m.t) : ""}` : m?.trouves.length ? `En cours : ${m.trouves.length} sur ${nb}` : "";
-      return `<li class="carte"><div class="apercu"><img src="planches/${id}-petit.webp" alt="">${etiquette ? `<span>${etiquette}</span>` : ""}</div><div><img class="perso" src="planches/${PLANCHES[id].perso}.webp" alt=""><h2>${v.nom}<small>${v.age}</small></h2><p class="lieu">Trouve ${heros(id).nom} ${v.lieu[0].toLowerCase() + v.lieu.slice(1)}</p><p>${v.texte}. ${nb} choses à trouver.</p>${choix}<div class="actions"><button class="fort" data-jouer="${id}">${m?.fini ? "Revoir" : m?.trouves.length ? "Continuer" : "Jouer"}</button><button data-imprimer="${id}">Imprimer</button></div></div></li>`;
+      return `<li class="carte"><div class="apercu"><img src="planches/${id}-petit.webp" alt="">${etiquette ? `<span>${etiquette}</span>` : ""}</div><div><img class="perso" src="planches/${PLANCHES[id].perso === "soso" ? "soso-carte" : PLANCHES[id].perso}.webp" alt=""><h2>${v.nom}<small>${v.age}</small></h2><p class="lieu">Trouve ${heros(id).nom} ${v.lieu[0].toLowerCase() + v.lieu.slice(1)}</p><p>${v.texte}. ${nb} choses à trouver.</p>${choix}<div class="actions"><button class="fort" data-jouer="${id}">${m?.fini ? "Revoir" : m?.trouves.length ? "Continuer" : "Jouer"}</button><button data-imprimer="${id}">Imprimer</button></div></div></li>`;
     }).join("");
   }
   function choisit(id) {
@@ -147,7 +150,7 @@
     P.indice = null; marques();
     if (!P.vise) return $("message").classList.remove("la");
     if (P.m.vus.includes(id)) return guide(c);
-    dit(`${id === "heros" ? `${nom(c)} : ${heros(P.niveau).signe}` : `Cherche ${nom(c)}`}. Besoin d'aide ? Touche « Indice »`);
+    dit(`${quiEst(P.niveau, c) ? `${nom(c)} : ${HEROS[quiEst(P.niveau, c)].signe}` : `Cherche ${nom(c)}`}. Besoin d'aide ? Touche « Indice »`);
     if (NIVEAUX[P.niveau].petit && voix && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(`Cherche ${nom(c)}`); u.lang = "fr-FR"; speechSynthesis.speak(u); }
   };
   // La voix n'existe qu'au niveau Enfant : le bouton n'apparaît que là, et le choix est retenu.
@@ -224,7 +227,7 @@
   function fin() {
     if (!P) return;
     const { m, niveau } = P;
-    $("bilan").textContent = `${heros(niveau).nom} et ses ${P.scene.cibles.length - 1} affaires sont retrouvés${NIVEAUX[niveau].petit ? "" : ` en ${duree(m.t)}`}${m.aides ? `, avec ${m.aides} indice${m.aides > 1 ? "s" : ""}` : ", sans indice"}.`;
+    $("bilan").textContent = `${TOUS} et leurs ${choses(niveau)} affaires sont retrouvés${NIVEAUX[niveau].petit ? "" : ` en ${duree(m.t)}`}${m.aides ? `, avec ${m.aides} indice${m.aides > 1 ? "s" : ""}` : ", sans indice"}.`;
     $("fin-perso").src = `planches/${P.scene.perso}.webp`;
     const suite = scenes(niveau); P.suite = suite.length > 1 ? suite[(suite.indexOf(niveau) + 1) % suite.length] : "";
     $("autre").textContent = P.suite ? "Scène suivante" : "Voir les autres planches";
@@ -294,8 +297,8 @@
     const { cibles } = PLANCHES[niveau], { t, mm: [l, h] } = PAPIERS[format], V = NIVEAUX[niveau], src = `planches/${niveau}${colorier ? "-colorier" : ""}.webp`;
     const pied = (sous) => `<div class="pied"><div class="nom"><b>Où suis-je ?</b>${sous}<br>${V.nom} · ${V.lieu}</div><ul>${cibles.map((c, i) => `<li>${icone(niveau, c)}${solution ? `${i + 1}. ` : ""}${nomDe(niveau, c).replace(/^(les? |la |l')/, "")}</li>`).join("")}</ul></div>`;
     const ronds = cibles.map((c, i) => { const r = Math.max(c.h * .75, 24), y = c.y - c.h / 2; return `<circle cx="${c.x}" cy="${y}" r="${r}" fill="none" stroke="#d7301f" stroke-width="5"/><text x="${Math.min(c.x + r * .72, L - 40)}" y="${Math.max(y - r * .72, 26)}" font-size="30" font-weight="900" font-family="sans-serif" fill="#d7301f" stroke="#fff" stroke-width="7" paint-order="stroke">${i + 1}</text>`; }).join("");
-    const nom = heros(niveau).nom, dessin = (plus, classe = "") => `<div class="dessin${classe}"><img src="${src}" alt="">${plus}</div>`;
-    $("feuilles").innerHTML = `<style>@page { size: ${l}mm ${h}mm; margin: 0; } #feuilles { --l: ${l}mm; --h: ${h - .5}mm; --u: ${t}mm; --colonnes: ${cibles.length}; --icone: 15; }</style><div class="feuille">${dessin("")}${pied(`Retrouve ${nom} et ses ${cibles.length - 1} affaires.`)}</div>${solution ? `<div class="feuille">${dessin(`<svg viewBox="0 0 ${L} ${H}">${ronds}</svg>`, " pale")}${pied("La solution")}</div>` : ""}`;
+    const dessin = (plus, classe = "") => `<div class="dessin${classe}"><img src="${src}" alt="">${plus}</div>`;
+    $("feuilles").innerHTML = `<style>@page { size: ${l}mm ${h}mm; margin: 0; } #feuilles { --l: ${l}mm; --h: ${h - .5}mm; --u: ${t}mm; --colonnes: ${cibles.length}; --icone: 15; }</style><div class="feuille">${dessin("")}${pied(`Retrouve ${TOUS} et leurs ${choses(niveau)} affaires.`)}</div>${solution ? `<div class="feuille">${dessin(`<svg viewBox="0 0 ${L} ${H}">${ronds}</svg>`, " pale")}${pied("La solution")}</div>` : ""}`;
     await Promise.all([...$("feuilles").querySelectorAll("img")].map((im) => im.complete ? 0 : new Promise((ok) => { im.onload = im.onerror = ok; })));
     await document.fonts.load('10px "Archivo Black"');
   }

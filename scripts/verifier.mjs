@@ -9,7 +9,7 @@ for (const [n, P] of Object.entries(w.PLANCHES)) {
   if (P.cibles[0].id !== "heros") dit(n + " : personnage absent");
   for (const c of [...P.cibles, ...P.pieges]) {
     if (c.x - c.l / 2 < 0 || c.x + c.l / 2 > 1664 || c.y > 928 || c.y - c.h < 0) dit(`${n} : ${c.id} hors de l'image`);
-    if (c.id !== "heros") { image(`objet-${c.id}.webp`); if (!jeu.includes(`${c.id}: "`)) dit(`${n} : ${c.id} sans nom`); }
+    if (["maho", "soso", "jojo"].includes(c.id)) image(c.id + "-tete.webp"); else if (c.id !== "heros") { image(`objet-${c.id}.webp`); if (!jeu.includes(`${c.id}: "`)) dit(`${n} : ${c.id} sans nom`); }
   }
   const tout = [...P.cibles, ...P.pieges]; tout.forEach((a, i) => tout.slice(i + 1).forEach((b) => { if (Math.hypot(a.x - b.x, a.y - b.y) < 60) dit(`${n} : ${a.id} et ${b.id} trop proches`); }));
   for (const p of P.pieges) if (!P.cibles.some((c) => c.id === p.id)) dit(`${n} : piège ${p.id} sans objet correspondant`);
